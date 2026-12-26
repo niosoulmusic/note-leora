@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note Leora</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="note-leora-icon.png" alt=""><span>Note <b>Leora</b></span></div>
+    <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cerca in tutti gli appunti" aria-label="Cerca in tutti gli appunti"><kbd>⌘ F</kbd></label>
+    <button id="new-note" class="primary-button" title="Nuovo appunto (⌘N)"><span>＋</span> Nuovo appunto</button>
+  </header>
+  <main class="workspace">
+    <aside class="folders-panel" aria-label="Cartelle">
+      <div class="sidebar-label">RACCOLTE</div>
+      <button class="folder-row selected" data-view="all"><span class="folder-icon">▤</span><span>Tutti gli appunti</span><span class="count" id="all-count">0</span></button>
+      <button class="folder-row" data-view="recent"><span class="folder-icon">⌫</span><span>Eliminati di recente</span><span class="count" id="trash-count">0</span></button>
+      <div class="folder-heading"><span>Cartelle</span><button id="add-folder" class="icon-button" title="Nuova cartella" aria-label="Nuova cartella">＋</button></div>
+      <div id="folder-list"></div>
+      <div class="sidebar-foot"><span class="status-dot"></span><span id="save-status">Sul Mac</span></div>
+    </aside>
+    <section class="notes-panel" aria-label="Elenco appunti">
+      <div class="notes-heading"><div><div class="eyebrow" id="list-eyebrow">I TUOI APPUNTI</div><h1 id="list-title">Tutti gli appunti</h1></div><button id="list-new" class="icon-button large" title="Nuovo appunto" aria-label="Nuovo appunto">＋</button></div>
+      <div id="notes-list" class="notes-list"></div>
+      <div id="empty-list" class="empty-list" hidden><span>✦</span><strong>Qui è tutto tranquillo</strong><small>Gli appunti che cerchi compariranno qui.</small></div>
+    </section>
+    <section class="editor-panel" aria-label="Editor appunto">
+      <div id="editor-empty" class="welcome" hidden>
+        <div class="welcome-mark"><img src="note-leora-icon.png" alt=""></div>
+        <h2>Fai spazio alle idee.</h2><p>Un appunto alla volta, tutto resta qui sul tuo Mac.</p>
+        <button id="welcome-new" class="primary-button">＋ Crea un appunto</button>
+      </div>
+      <div id="editor" class="editor" hidden>
+        <div class="editor-topline"><div id="note-date" class="note-date"></div><div class="editor-actions"><button id="pin-note" class="icon-button" title="Fissa in alto" aria-label="Fissa in alto">☆</button><button id="export-text" class="icon-button" title="Esporta come testo" aria-label="Esporta come testo">⇩ TXT</button><button id="export-pdf" class="icon-button" title="Esporta come PDF" aria-label="Esporta come PDF">⇩ PDF</button><button id="delete-note" class="icon-button danger" title="Sposta in Eliminati di recente" aria-label="Elimina appunto">⌫</button></div></div>
+        <div class="formatbar" role="toolbar" aria-label="Formattazione">
+          <button data-command="bold" title="Grassetto (⌘B)" aria-label="Grassetto"><b>B</b></button>
+          <button data-command="italic" title="Corsivo (⌘I)" aria-label="Corsivo"><i>I</i></button>
+          <button data-command="underline" title="Sottolineato (⌘U)" aria-label="Sottolineato"><u>U</u></button>
+          <button data-command="strikeThrough" title="Barrato" aria-label="Barrato"><s>S</s></button>
+          <span class="toolbar-divider"></span>
+          <select id="block-style" aria-label="Stile del testo"><option value="p">Testo</option><option value="h1">Titolo</option><option value="h2">Intestazione</option><option value="h3">Sottotitolo</option></select>
+          <span class="toolbar-divider"></span>
+          <button data-command="insertUnorderedList" title="Elenco puntato" aria-label="Elenco puntato">• ≡</button>
+          <button data-command="insertOrderedList" title="Elenco numerato" aria-label="Elenco numerato">1. ≡</button>
+          <button id="checklist" title="Lista da spuntare" aria-label="Lista da spuntare">☑</button>
+          <button id="insert-link" title="Inserisci link" aria-label="Inserisci link">↗</button>
+          <button id="insert-table" title="Inserisci tabella" aria-label="Inserisci tabella">▦</button>
+          <button id="insert-image" title="Aggiungi immagine" aria-label="Aggiungi immagine">▧</button>
+          <input id="image-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+        </div>
+        <input id="note-title" class="note-title" type="text" placeholder="Titolo" aria-label="Titolo dell'appunto" autocomplete="off">
+        <div id="note-body" class="note-body" contenteditable="true" role="textbox" aria-label="Testo dell'appunto" aria-multiline="true" spellcheck="true" data-placeholder="Comincia a scrivere…"></div>
+        <div class="editor-bottom"><span id="word-count">0 parole</span><label class="move-control">Cartella <select id="move-folder" aria-label="Sposta appunto in una cartella"></select></label></div>
+      </div>
+    </section>
+  </main>
+  <div id="ask-dialog" class="ask-dialog" hidden><div class="ask-box"><label id="ask-label"></label><input id="ask-input" type="text" autocomplete="off"><div class="ask-actions"><button id="ask-cancel">Annulla</button><button id="ask-ok" class="primary-button">OK</button></div></div></div>
+  <script src="node_modules/dompurify/dist/purify.min.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

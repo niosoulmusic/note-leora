@@ -1,0 +1,26 @@
+{
+  "name": "note-leora",
+  "productName": "Note Leora",
+  "version": "1.0.0",
+  "description": "Appunti locali, privati e offline",
+  "main": "main.js",
+  "author": "niosoulmusic",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/store.test.js",
+    "test:ui": "node test/ui-smoke.js",
+    "test:kill": "node test/kill-save.js",
+    "test:long": "node test/long-note.js",
+    "test:all": "node --test test/store.test.js && node test/ui-smoke.js && node test/kill-save.js && node test/long-note.js",
+    "build:mac": "node build-mac.js"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.2"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "playwright-core": "^1.66.1"
+  }
+}
